@@ -245,7 +245,7 @@ export interface CreateSpeechV3Request {
     | CartesiaEngineSettings
     | MockingbirdEngineSettings
     | null;
-  engine?: "heygen_voice" | "starfish" | "orca" | "elevenlabs" | "elevenlabs_v3" | null;
+  engine?: "heygen_voice" | "starfish" | "orca" | "elevenlabs" | null;
   settings?: ElevenLabsSpeechSettings | null;
   brand_glossary_id?: string | null;
   output_format?: CreateSpeechV3OutputFormat | null;
