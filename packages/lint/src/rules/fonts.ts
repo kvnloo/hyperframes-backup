@@ -29,8 +29,6 @@ const GENERIC_FAMILIES = new Set([
   // (e.g. `-apple-system, system-ui, sans-serif`).
   "-apple-system",
   "blinkmacsystemfont",
-  // OS emoji fallbacks are never fetched; Noto Color Emoji is auto-resolved
-  // from Google Fonts by the renderer, so lint accepts all four without @font-face.
   "apple color emoji",
   "segoe ui emoji",
   "segoe ui symbol",

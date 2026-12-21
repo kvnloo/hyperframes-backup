@@ -530,7 +530,7 @@ p { font: ${font}; }
 
     it("does not flag OS emoji fallbacks or auto-resolved Noto Color Emoji", async () => {
       const html = `<div data-composition-id="test" data-width="1920" data-height="1080">
-        <style>body { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif; }</style>
+        <style>body { font-family: "Inter", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif; }</style>
       </div>`;
       const findings = await findByCode(html, "font_family_without_font_face");
       expect(findings).toHaveLength(0);

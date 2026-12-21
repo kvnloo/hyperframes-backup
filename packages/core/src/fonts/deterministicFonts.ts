@@ -68,7 +68,6 @@ export const GENERIC_FAMILIES: ReadonlySet<string> = new Set([
   "fangsong",
   "-apple-system",
   "blinkmacsystemfont",
-  // OS-only emoji fonts resolve from the host, never from Google Fonts.
   "apple color emoji",
   "segoe ui emoji",
   "segoe ui symbol",
