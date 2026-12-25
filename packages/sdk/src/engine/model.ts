@@ -268,7 +268,7 @@ export function toCamel(prop: string): string {
   return prop.replace(/-([a-z])/g, (_, c: string) => (c as string).toUpperCase());
 }
 
-function toKebab(prop: string): string {
+export function toKebab(prop: string): string {
   if (prop.startsWith("--")) return prop;
   return prop.replace(/([A-Z])/g, (c) => `-${c.toLowerCase()}`);
 }
