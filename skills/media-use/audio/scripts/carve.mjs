@@ -220,6 +220,14 @@ export function mediaSource(compDir, src) {
   return path;
 }
 
+/** What a clip plays of its file: from its in-point, for its duration, at its speed. */
+const playedAudio = (path, tag) =>
+  carveApi.clipAudioOnItsClock(
+    decode(path),
+    SAMPLE_RATE,
+    carveApi.readClipClock((name) => unescapeAttr(attrOf(tag, name) ?? "")),
+  );
+
 /** Mono float PCM for one media file, via ffmpeg reading that file alone. */
 function decode(path) {
   const format = probeFormat(path);
@@ -494,7 +502,7 @@ async function main() {
   // when the answer comes from several people at different times.
   const voice = carveApi.mixCarveSources(
     voices.map((v, i) => ({
-      samples: decode(voicePaths[i]),
+      samples: playedAudio(voicePaths[i], v.tag),
       offsetSeconds: startOf(v.tag) - startOf(bedTag),
     })),
     SAMPLE_RATE,
@@ -505,7 +513,7 @@ async function main() {
   // The level half of the carve needs both sides: "how far over the speech is this
   // bed" cannot be answered by listening to one of them. No offset — the mix is
   // already on the bed's clock.
-  const bed = bedPath ? decode(bedPath) : null;
+  const bed = bedPath ? playedAudio(bedPath, bedTag) : null;
   const duck = bed ? carveApi.analyseCarveDuck(voice, bed, SAMPLE_RATE, profile, 0) : [];
 
   // Anything the author built by hand survives a carve; only the previous
