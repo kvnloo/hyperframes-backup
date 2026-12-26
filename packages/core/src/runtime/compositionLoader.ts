@@ -788,6 +788,7 @@ async function mountExternalCompositions(
             errorMessage: error instanceof Error ? error.message : "unknown_error",
           },
         });
+        host.removeAttribute("data-composition-file");
         // Keep host empty on load failures to avoid rendering escaped fallback HTML.
         resetCompositionHost(host);
       };
